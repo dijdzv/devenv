@@ -21,6 +21,7 @@
 - Tasks can now display messages when entering the shell by writing `{"devenv":{"messages":["..."]}}` to `$DEVENV_TASK_OUTPUT_FILE` ([#2500](https://github.com/cachix/devenv/issues/2500)).
 - Added `nixpkgs.rocmSupport` option to enable ROCm support in nixpkgs configuration.
 - Added process management subcommands and MCP tools: `devenv processes list`, `status`, `logs`, `restart`, `start`, `stop` for interacting with running native processes ([#2621](https://github.com/cachix/devenv/issues/2621)).
+- Added OpenTelemetry OTLP trace export support via `--trace-format` (`otlp-grpc`, `otlp-http-protobuf`, `otlp-http-json`) with configurable endpoints via `--trace-output` or standard `OTEL_*` environment variables. Enabled by default with the `otlp-grpc` cargo feature; `otlp-http-protobuf` and `otlp-http-json` are opt-in.
 ## 2.0.6 (2026-03-22)
 
 ### Bug Fixes
