@@ -1104,6 +1104,7 @@ impl Devenv {
         envs
     }
 
+    #[instrument(skip(self))]
     async fn capture_shell_environment(&self) -> Result<HashMap<String, String>> {
         let temp_dir = tempfile::TempDir::with_prefix("devenv-env")
             .into_diagnostic()
@@ -1137,11 +1138,14 @@ impl Devenv {
             .prepare_shell(&Some(script_path.to_string_lossy().into()), &[])
             .await?;
         cmd.env("DEVENV_SKIP_TASKS", "1");
-        let output = cmd
-            .output()
-            .await
-            .into_diagnostic()
-            .wrap_err("Failed to execute environment capture script")?;
+        let output = async {
+            cmd.output()
+                .await
+                .into_diagnostic()
+                .wrap_err("Failed to execute environment capture script")
+        }
+        .instrument(tracing::info_span!("capture_env_subprocess"))
+        .await?;
 
         if !output.status.success() {
             let stderr = String::from_utf8_lossy(&output.stderr);
