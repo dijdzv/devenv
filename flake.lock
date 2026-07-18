@@ -138,16 +138,16 @@
         "nixpkgs-regression": []
       },
       "locked": {
-        "lastModified": 1782407171,
-        "narHash": "sha256-xem+4ncdQCTFJsQ4PrVuyVmi3j4w/Yqg298hBUzVejA=",
-        "owner": "cachix",
+        "lastModified": 1784351340,
+        "narHash": "sha256-cegQppOOSPXx9COlSy+CwYiokKRU7OGhLg5uirs4CMY=",
+        "owner": "dijdzv",
         "repo": "nix",
-        "rev": "782ac1b155679b065ec945ae50d0fa1d495883b7",
+        "rev": "60bb8b37ebefe61179e6bd0d857482030162f68d",
         "type": "github"
       },
       "original": {
-        "owner": "cachix",
-        "ref": "devenv-2.34",
+        "owner": "dijdzv",
+        "ref": "fix/libgit2-proxy",
         "repo": "nix",
         "type": "github"
       }
